@@ -6,12 +6,12 @@ Das ist eine vollständige Liste aller verfügbaren Bausteine. Nicht alle Bauste
 ### Kategorie: logic
 | Bausteinname | Bild | Anmerkung |
 |--------------|------|-----------|
-| controls_if | ![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/controls_if.svg) | ![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/controls_if_Zahnrad.svg)<br>Mit dem Befehl `showIfMutator: true,` in der `task.js` kann der Baustein um weitere Abfragen erweitert werden |
-| controls_if_else | ![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/controls_if_else.svg) |  |
-| logic_compare | ![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/logic_compare.svg) | Vergleichsoperatoren: ==, !=, <, <=, >, >= |
+| controls_if | ![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/controls_if.svg) | ![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/controls_if_Zahnrad.svg)<br>Mit dem Befehl `showIfMutator: true,` in der `task.js` kann der Baustein um weitere Abfragen erweitert werden<br>[Bausteinhilfe](https://git.bwinf.de/bwinf/blocklyhelp/-/blob/37ded01de5b39017c55d82634c4637126e29aed6/falls.md) |
+| controls_if_else | ![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/controls_if_else.svg) | [Bausteinhilfe](https://git.bwinf.de/bwinf/blocklyhelp/-/blob/37ded01de5b39017c55d82634c4637126e29aed6/falls.md)  |
+| logic_compare | ![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/logic_compare.svg) | [Vergleichsoperatoren](https://git.bwinf.de/bwinf/blocklyhelp/-/blob/37ded01de5b39017c55d82634c4637126e29aed6/vergleich.md)<br>[Bausteinhilfe](https://git.bwinf.de/bwinf/blocklyhelp/-/blob/37ded01de5b39017c55d82634c4637126e29aed6/logische_verknuepfungen.md) |
 | logic_operation | ![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/logic_operation_and.svg) |  |
 | logic_operation_or | ![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/logic_operation_or.svg) |  |
-| logic_negate | ![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/logic_negate.svg) |  |
+| logic_negate | ![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/logic_negate.svg) | [Bausteinhilfe](https://git.bwinf.de/bwinf/blocklyhelp/-/blob/37ded01de5b39017c55d82634c4637126e29aed6/nicht.md) |
 | logic_boolean | ![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/logic_boolean.svg) |  |
 
 **Alle Bausteine zum Kopieren:**
@@ -21,16 +21,16 @@ Das ist eine vollständige Liste aller verfügbaren Bausteine. Nicht alle Bauste
 ### Kategorie: loops
 | Bausteinname | Bild | Anmerkung |
 |--------------|------|-----------|
-| controls_repeat | ![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/controls_repeat.svg) |  |
+| controls_repeat | ![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/controls_repeat.svg) | [Bausteinhilfe](https://git.bwinf.de/bwinf/blocklyhelp/-/blob/37ded01de5b39017c55d82634c4637126e29aed6/wiederhole.md) |
 | controls_repeat_ext | ![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/controls_repeat_ext.svg) |  |
 | controls_repeat_ext_noShadow | ![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/controls_repeat_ext_noShadow.svg) |  |
-| controls_whileUntil | ![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/controls_whileUntil.svg) |  |
-| controls_untilWhile | ![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/controls_untilWhile.svg) |  |
-| controls_for | ![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/controls_for.svg) |  |
-| controls_for_noShadow | ![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/controls_for_noShadow.svg) |  |
-| controls_for_fillShadow | ![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/controls_for_fillShadow.svg) |  |
-| controls_forEach | ![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/controls_forEach.svg) |  |
-| controls_flow_statements | ![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/controls_flow_statements.svg) |  |
+| controls_whileUntil | ![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/controls_whileUntil.svg) | [Bausteinhilfe](https://git.bwinf.de/bwinf/blocklyhelp/-/blob/37ded01de5b39017c55d82634c4637126e29aed6/wiederhole_solange.md) |
+| controls_untilWhile | ![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/controls_untilWhile.svg) | [Bausteinhilfe](https://git.bwinf.de/bwinf/blocklyhelp/-/blob/37ded01de5b39017c55d82634c4637126e29aed6/wiederhole_bis.md) |
+| controls_for | ![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/controls_for.svg) | [Bausteinhilfe](https://git.bwinf.de/bwinf/blocklyhelp/-/blob/37ded01de5b39017c55d82634c4637126e29aed6/zaehle.md) |
+| controls_for_noShadow | ![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/controls_for_noShadow.svg) | [Bausteinhilfe](https://git.bwinf.de/bwinf/blocklyhelp/-/blob/37ded01de5b39017c55d82634c4637126e29aed6/zaehle.md) |
+| controls_for_fillShadow | ![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/controls_for_fillShadow.svg) | [Bausteinhilfe](https://git.bwinf.de/bwinf/blocklyhelp/-/blob/37ded01de5b39017c55d82634c4637126e29aed6/zaehle.md) |
+| controls_forEach | ![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/controls_forEach.svg) | [Bausteinhilfe](https://git.bwinf.de/bwinf/blocklyhelp/-/blob/37ded01de5b39017c55d82634c4637126e29aed6/wiederhole_for_each.md)  |
+| controls_flow_statements | ![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/controls_flow_statements.svg) | [Bausteinhilfe](https://git.bwinf.de/bwinf/blocklyhelp/-/blob/37ded01de5b39017c55d82634c4637126e29aed6/wiederhole_break.md) |
 | controls_infiniteloop | ![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/controls_infiniteloop.svg) |  |
 
 **Alle Bausteine zum Kopieren:**
@@ -71,18 +71,18 @@ Das ist eine vollständige Liste aller verfügbaren Bausteine. Nicht alle Bauste
 | Bausteinname | Bild | Anmerkung |
 |--------------|------|-----------|
 | text | ![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/text.svg) |  |
-| text_join | ![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/text_join.svg) |  |
+| text_join | ![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/text_join.svg) | [Bausteinhilfe](https://git.bwinf.de/bwinf/blocklyhelp/-/blob/37ded01de5b39017c55d82634c4637126e29aed6/text_verknuepfung.md) |
 | text_append | ![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/text_append.svg) |  |
 | text_length | ![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/text_length.svg) |  |
 | text_length_noShadow | ![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/text_length_noShadow.svg) |  |
 | text_isEmpty | ![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/text_isEmpty.svg) |  |
 | text_isEmpty_noShadow | ![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/text_isEmpty_noShadow.svg) |  |
-| text_indexOf | ![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/text_indexOf.svg) |  |
-| text_indexOf_noShadow | ![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/text_indexOf_noShadow.svg) |  |
+| text_indexOf | ![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/text_indexOf.svg) | [Bausteinhilfe](https://git.bwinf.de/bwinf/blocklyhelp/-/blob/37ded01de5b39017c55d82634c4637126e29aed6/text_suche_auftreten_von.md) |
+| text_indexOf_noShadow | ![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/text_indexOf_noShadow.svg) | [Bausteinhilfe](https://git.bwinf.de/bwinf/blocklyhelp/-/blob/37ded01de5b39017c55d82634c4637126e29aed6/text_suche_auftreten_von.md) |
 | text_charAt |![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/text_charAt.svg) |  |
 | text_charAt_noShadow | ![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/text_charAt_noShadow.svg) |  |
 | text_getSubstring | ![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/text_getSubstring.svg) |  |
-| text_getSubstring_noShadow | ![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/text_getSubstring_noShadow.svg) |  |
+| text_getSubstring_noShadow | ![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/text_getSubstring_noShadow.svg) | |
 | text_changeCase | ![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/text_changeCase.svg) |  |
 | text_changeCase_noShadow | ![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/text_changeCase_noShadow.svg) |  |
 | text_trim | ![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/text_trim.svg) |  |
@@ -97,9 +97,9 @@ Das ist eine vollständige Liste aller verfügbaren Bausteine. Nicht alle Bauste
 | Bausteinname | Bild | Anmerkung |
 |--------------|------|-----------|
 | lists_create_with_empty |![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/lists_create_with_empty.svg) |  |
-| lists_create_with | ![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/lists_create_with.svg) |  |
-| lists_repeat | ![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/lists_repeat.svg) |  |
-| lists_length | ![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/lists_length.svg) |  |
+| lists_create_with | ![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/lists_create_with.svg) | [Bausteinhilfe](https://git.bwinf.de/bwinf/blocklyhelp/-/blob/37ded01de5b39017c55d82634c4637126e29aed6/liste_erzeuge_liste_mit.md) |
+| lists_repeat | ![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/lists_repeat.svg) | [Bausteinhilfe](https://git.bwinf.de/bwinf/blocklyhelp/-/blob/37ded01de5b39017c55d82634c4637126e29aed6/liste_erzeuge_liste_mit_x_elementen.md) |
+| lists_length | ![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/lists_length.svg) | [Bausteinhilfe](https://git.bwinf.de/bwinf/blocklyhelp/-/blob/37ded01de5b39017c55d82634c4637126e29aed6/liste_laenge.md) |
 | lists_isEmpty | ![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/lists_isEmpty.svg) |  |
 | lists_indexOf | ![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/lists_indexOf.svg) |  |
 | lists_getIndex |![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/lists_getIndex.svg) |  |
@@ -115,6 +115,7 @@ Das ist eine vollständige Liste aller verfügbaren Bausteine. Nicht alle Bauste
 "lists_create_with_empty", "lists_create_with", "lists_repeat", "lists_length", "lists_isEmpty", "lists_indexOf", "lists_getIndex", "lists_setIndex", "lists_getSublist", "lists_sort", "lists_split"
 
 ### Kategorie: variables
+[Variablenhilfe](https://git.bwinf.de/bwinf/blocklyhelp/-/blob/37ded01de5b39017c55d82634c4637126e29aed6/variablen.md)
 | Bausteinname | Bild | Anmerkung |
 |--------------|------|-----------|
 | get |  |  |
@@ -133,13 +134,12 @@ Variablen sind globale Variablen, solange sie nicht einem Parameter einer Funkti
 | Bausteinname | Bild | Anmerkung |
 |--------------|------|-----------|
 | print | ![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/print.svg) |  |
-| read | ![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/read.svg) |  |
-| readInteger | ![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/readInteger.svg) |  |
-| readFloat | ![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/readFloat.svg)) |  |
-| eof | ![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/eof.svg) |  |
+| read | ![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/read.svg) | [Bausteinhilfe](https://git.bwinf.de/bwinf/blocklyhelp/-/blob/37ded01de5b39017c55d82634c4637126e29aed6/text_lies_zeile.md) |
+| readInteger | ![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/readInteger.svg) | [Bausteinhilfe](https://git.bwinf.de/bwinf/blocklyhelp/-/blob/37ded01de5b39017c55d82634c4637126e29aed6/text_lies_zeile.md) |
+| eof | ![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/eof.svg) | [Bausteinhilfe](https://git.bwinf.de/bwinf/blocklyhelp/-/blob/37ded01de5b39017c55d82634c4637126e29aed6/text_ende_eingabe.md) |
 
 **Alle Bausteine zum Kopieren:**
-"print", "read", "readInteger", "readFloat", "eof"
+"print", "read", "readInteger", "eof"
 
 
 ### Modul: turtle
