@@ -1,6 +1,4 @@
 # Baustein-Namen
-Das ist eine vollständige Liste aller verfügbaren Bausteine. Nicht alle Bausteine sind in den Trainingsaufgaben eingeführt. Falls ihr unsicher seid, ob ein Baustein genutzt werden sollte, meldet euch bei Hannah oder Katharina.
-
 ## standardBlocks:
 
 ### Kategorie: logic
