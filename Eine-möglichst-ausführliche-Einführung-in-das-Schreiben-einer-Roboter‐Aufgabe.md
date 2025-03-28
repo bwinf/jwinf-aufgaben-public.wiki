@@ -224,25 +224,25 @@ Die Bausteine `row` und `col` können in jedem Aufgabentyp verwendet werden.
 
 | itemType| Bild | Anmerkung                                                                                                                                |
 | ------------------ | -------------------------------------------------------- |:---------------------------------------------------------------------------------------------------------------------------------------- |
-|robot|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/blue_robot.png)|  |
-|cell|  |num: 1  |
-|box|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/chest.png)|num: 3  |
-|marker|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/paint_marker.png)|num: 2  |
-|paint|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/paint.png)|  |
-|leftArrow|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/leftArrow.png)|num: 4  |
-|rightArrow|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/rightArrow.png)|num: 5  |
-|topArrow|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/topArrow.png)|num: 6  |
-|bottomArrow|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/bottomArrow.png)|num: 7  |
+|robot|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/blue_robot.png" width="60"/> |  |
+|cell| |num: 1  |
+|box|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/chest.png" width="60"/>|num: 3  |
+|marker|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/paint_marker.png" width="60"/>|num: 2  |
+|paint|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/paint.png" width="60"/>|  |
+|leftArrow|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/leftArrow.png" width="60"/>|num: 4  |
+|rightArrow|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/rightArrow.png" width="60"/>|num: 5  |
+|topArrow|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/topArrow.png" width="60"/>|num: 6  |
+|bottomArrow|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/bottomArrow.png" width="60"/>|num: 7  |
 
 ```
          itemTypes: {
             robot: { img: imgPath+"blue_robot.png", side: 90, nbStates: 1, isRobot: true, offsetX: -15, offsetY: 15, zOrder: 2 },
             cell: {num: 1, color: "#d3e7b6", side: 60, isObstacle: true, zOrder: 0 },
             box: { num: 3, img: imgPath+"chest.png", side: 80, isExit: true, zOrder: 1, offsetX: -10, offsetY: 5 },
-            leftArrow: { num: 4, img: imgPath+"leftArrow.png", side: 60, forwardsLeft: true, zOrder: 0},
-            rightArrow: { num: 5, img: imgPath+"rightArrow.png", side: 60, forwardsRight: true, zOrder: 0},
-            topArrow: { num: 6, img: imgPath+"topArrow.png", side: 60, forwardsTop: true, zOrder: 0},
-            bottomArrow: { num: 7, img: imgPath+"bottomArrow.png", side: 60, forwardsBottom: true, zOrder: 0},
+            leftArrow: { num: 4, img: imgPath+"leftArrow.png", isArrow:true, side: 60, forwardsLeft: true, zOrder: 0},
+            rightArrow: { num: 5, img: imgPath+"rightArrow.png", isArrow:true, side: 60, forwardsRight: true, zOrder: 0},
+            topArrow: { num: 6, img: imgPath+"topArrow.png",isArrow:true,  side: 60, forwardsTop: true, zOrder: 0},
+            bottomArrow: { num: 7, img: imgPath+"bottomArrow.png", isArrow:true, side: 60, forwardsBottom: true, zOrder: 0},
             marker: { num: 2, img: imgPath+"paint_marker.png", side: 60, isContainer: true, containerFilter: function(item) {return item.type === "paint";}, zOrder: 0 },
             paint: { img: imgPath+"paint.png", side: 60, isWithdrawable: true, isColor: true, zOrder: 1 },
          },
@@ -251,7 +251,7 @@ Die Bausteine `row` und `col` können in jedem Aufgabentyp verwendet werden.
 * Die Endbedinung ist:
   - `checkEndCondition: robotEndConditions.checkReachExit`
 * Anmerkungen: 
-  - Standardmäßig bedeutet es bei dieser Aufgabe, dass ein Fehler geworfen wird, wenn der Pfad aus Pfeilen verlassen wird. Das normale Feld `num: 1` ist somit ein Hindernis. 
+  - Standardmäßig bedeutet es bei dieser Aufgabe, dass ein Fehler geworfen wird, wenn der Pfad aus Pfeilen verlassen wird. Das normale Feld `cell: 1` ist somit ein Hindernis. 
 
 
 ## Cards
@@ -281,22 +281,22 @@ Die Bausteine `row` und `col` können in jedem Aufgabentyp verwendet werden.
 
 | itemType| Bild | Anmerkung                                                                                                                                |
 | ------------------ | -------------------------------------------------------- |:---------------------------------------------------------------------------------------------------------------------------------------- |
-|robot|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/red_robot.png) |  |
-|square|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/square_empty.png)|num: 2 <br> Container  |
-|round|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/round_empty.png)|num: 3 <br> Container |
-|triangle|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/triangle_empty.png)|num: 4 <br> Container |
-|striped|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/striped.png)|num: 5 <br> Container |
-|dotted|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/dotted.png)|num: 6 <br> Container |
-|quadrille|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/quadrille.png)|num: 7 <br> Container |
-|roundQuadrille|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/card_roundQuadrille.png)|num: 10  |
-|squareQuadrille|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/card_squareQuadrille.png)|num: 11  
-|triangleQuadrille|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/card_triangleQuadrille.png)| num: 12  |
-|roundStriped|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/card_roundStriped.png)|num: 13  |
-|squareStriped|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/card_squareStriped.png)|num: 14  |
-|triangleStriped|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/card_triangleStriped.png)|num: 15  |
-|roundDotted|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/card_roundDotted.png)|num: 16  |
-|squareDotted|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/card_squareDotted.png)|num: 17 |
-|triangleDotted|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/card_triangleDotted.png)|num: 18  |
+|robot|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/red_robot.png" height="60"/>|  |
+|square|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/square_empty.png" width="60"/>|num: 2 |
+|round|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/round_empty.png" width="60"/>|num: 3 |
+|triangle|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/triangle_empty.png" width="60"/>|num: 4 |
+|striped|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/striped.png" width="60"/>|num: 5 |
+|dotted|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/dotted.png" width="60"/>|num: 6  |
+|quadrille|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/quadrille.png" width="60"/>|num: 7 |
+|roundQuadrille|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/card_roundQuadrille.png" width="60"/>|num: 10  |
+|squareQuadrille|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/card_squareQuadrille.png" width="60"/>|num: 11  
+|triangleQuadrille|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/card_triangleQuadrille.png" width="60"/>| num: 12  |
+|roundStriped|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/card_roundStriped.png" width="60"/>|num: 13  |
+|squareStriped|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/card_squareStriped.png" width="60"/>|num: 14  |
+|triangleStriped|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/card_triangleStriped.png" width="60"/>|num: 15  |
+|roundDotted|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/card_roundDotted.png" width="60"/>|num: 16  |
+|squareDotted|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/card_squareDotted.png" width="60"/>|num: 17 |
+|triangleDotted|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/card_triangleDotted.png" width="60"/>|num: 18  |
 
 ```
          itemTypes: {
@@ -316,6 +316,7 @@ Die Bausteine `row` und `col` können in jedem Aufgabentyp verwendet werden.
             roundDotted: {num: 16, img: imgPath+"card_roundDotted.png", side: 60, isWithdrawable: true, isRound: true, isDotted: true, zOrder: 1 },
             squareDotted: { num: 17,img: imgPath+"card_squareDotted.png", side: 60, isWithdrawable: true, isSquare: true, isDotted: true, zOrder: 1 },
             triangleDotted: {num: 18, img: imgPath+"card_triangleDotted.png", side: 60, isWithdrawable: true, isTriangle: true, isDotted: true, zOrder: 1 }
+         },
 ```
 
 * Die Endbedinung ist:
@@ -352,14 +353,14 @@ Die Bausteine `row` und `col` können in jedem Aufgabentyp verwendet werden.
 
 | itemType| Bild | Anmerkung|
 | ------------------ | -------------------------------------------------------- |:---------------------------------------------------------------------------------------------------------------------------------------- |
-|robot|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/castle_robot.png)|  |
-|platform|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/platform.png) |num: 2  |
-|hearth| ![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/hearth.png)|num: 4  |
-|wood|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/wood.png)|num: 5  |
-|wall|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/grey_brick_wall.png) |num: 6  |
+|robot|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/castle_robot.png" height="60"/>|  |
+|platform|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/platform.png" width="60"/> |num: 2  |
+|hearth|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/hearth.png" width="60"/>|num: 4  |
+|wood|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/wood.png" width="60"/>|num: 5  |
+|wall|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/grey_brick_wall.png" width="60"/>|num: 6  |
 
 ```
-         itemTypes: {
+itemTypes: {
             robot: { img: imgPath+"castle_robot.png", side: 80, nbStates: 9, isRobot: true, offsetX: -11, offsetY: 3, zOrder: 3 },
             platform: { num: 2, img: imgPath+"platform.png", side: 60, isObstacle: true, zOrder: 0 },
             hearth: { num: 4, img: imgPath+"hearth.png", side: 60, isContainer: true, zOrder: 1},
@@ -395,22 +396,20 @@ Die Bausteine `row` und `col` können in jedem Aufgabentyp verwendet werden.
 
 | itemType| Bild | Anmerkung|
 | ------------------ | -------------------------------------------------------- |:---------------------------------------------------------------------------------------------------------------------------------------- |
-|robot|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/pink_robot.png)|  |
-|marker|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/cones_marker.png) | num: 2  |
-|cone|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/cone.png) | num: 3|
-|fixed_cone|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/cone.png)| num: 5 |
-|number| |num: 6  |
-|exit|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/flag.png)| num: 7 |
-|wall|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/grey_brick_wall.png)|num: 8  |
+|robot|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/pink_robot.png" height="60"/>|  |
+|marker|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/cones_marker.png" width="60"/>| num: 2  |
+|cone|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/cone.png" width="60"/>| num: 3|
+|fixed_cone|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/cone.png" width="60"/>| num: 5 |
+|exit|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/flag.png" width="60"/>| num: 7 |
+|wall|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/grey_brick_wall.png" width="60"/>|num: 8  |
 
 ```
-         itemTypes: {
+itemTypes: {
             robot: { img: imgPath+"pink_robot.png", side: 80, nbStates: 9, isRobot: true, offsetX: -20, zOrder: 2 },
             marker: { num: 2, img: imgPath+"cones_marker.png", side: 60, isContainer: true, zOrder: 0 },
             cone: { num: 3, img: imgPath+"cone.png", side: 60, isWithdrawable: true, isObstacle: true, zOrder: 1 },
             contour: { num: 4, img: imgPath+"contour.png", side: 60, zOrder: 1 },
             fixed_cone: { num: 5, img: imgPath+"cone.png", side: 60, isObstacle: true, zOrder: 1 },
-            number: { num: 6, side: 60, zOrder: 1 },
             exit: {num: 7, img: imgPath+"flag.png", side: 60, isExit: true},
             wall: { num: 8, img: imgPath+"grey_brick_wall.png", side: 60, isObstacle: true, zOrder: 0 },
          },
@@ -443,35 +442,33 @@ Die Bausteine `row` und `col` können in jedem Aufgabentyp verwendet werden.
 
 | itemType| Bild | Anmerkung|
 | ------------------ | -------------------------------------------------------- |:---------------------------------------------------------------------------------------------------------------------------------------- |
-|robot|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/red_robot.png) |  |
+|robot|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/red_robot.png" width="60"/> |  |
 |board_background| |num: 90  |
 |board||num: 91  |
 |board_notwritable| |num: 92  |
-|bush|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/bush.png)|num: 2  |
-|flag|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/flag.png) |num: 3  |
-|wall|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/brick_wall.png) |num: 4  |
-|number| |num: 5  |
-|horizontal_closed_door|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/horizontal_closed_door.png)|num: 7  |
-|vertical_closed_door|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/vertical_closed_door.png) |num: 8  |
-|horizontal_open_door|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/horizontal_open_door.png)|num: 11  |
-|vertical_open_door|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/vertical_open_door.png)|num: 12  |
-|water|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/water.png)|num: 13  |
-|water_full|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/water_full.png)|num: 17  |
-|tree|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/tree.png) |num: 15  |
-|flowers|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/flowers.png) |num: 16  |
-|bridge|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/water%2Bboard.png) |num: 14  |
+|bush|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/bush.png" width="60"/>|num: 2  |
+|flag|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/flag.png" width="60"/>|num: 3  |
+|wall|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/brick_wall.png" width="60"/> |num: 4  |
+|horizontal_closed_door|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/horizontal_closed_door.png" width="60"/>|num: 7  |
+|vertical_closed_door|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/vertical_closed_door.png" width="60"/>|num: 8  |
+|horizontal_open_door|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/horizontal_open_door.png" width="60"/>|num: 11  |
+|vertical_open_door|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/vertical_open_door.png" width="60"/>|num: 12  |
+|water|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/water.png" width="60"/>|num: 13  |
+|water_full|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/water_full.png" width="60"/>|num: 17  |
+|tree|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/tree.png" width="60"/>|num: 15  |
+|flowers|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/flowers.png" width="60"/>|num: 16  |
+|bridge|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/water%2Bboard.png" width="60"/>|num: 14  |
 
 
 ```
-         itemTypes: {
+itemTypes: {
             board_background: { num: 90, color: "#d3d3d3", side: 60, zOrder: 0 },
             board: { num: 91, side: 60, isWritable: true, zOrder: 1, isNumber: true, isBoard: true },
             board_notwritable: { num: 92, side: 60, zOrder: 1, isNumber: true },
             robot: { img: imgPath+"red_robot.png", side: 70, nbStates: 1, offsetX: -5, offsetY: 5, isRobot: true, zOrder: 2 },
             bush: { num: 2, img: imgPath+"bush.png", side: 60, isObstacle: true, zOrder: 0 },
             flag: { num: 3, img: imgPath+"flag.png", side: 60, isExit: true, zOrder: 0},
-            wall: { num: 4, img: imgPath+"wall.png", side: 60, isObstacle: true, zOrder: 0 },
-            number: { num: 5, side: 60, zOrder: 1 },
+            wall: { num: 4, img: imgPath+"grey_brick_wall.png", side: 60, isObstacle: true, zOrder: 0 },
             horizontal_closed_door: { num: 7, img:  imgPath+"horizontal_closed_door.png", side: 60, isObstacle: true, zOrder: 1 },
             vertical_closed_door: { num: 8, img:  imgPath+"vertical_closed_door.png", side: 60, isObstacle: true, zOrder: 1 },
             horizontal_open_door: { num: 11, img:  imgPath+"horizontal_open_door.png", side: 60, zOrder: 1},
@@ -504,10 +501,10 @@ Die Bausteine `row` und `col` können in jedem Aufgabentyp verwendet werden.
 
 | itemType| Bild | Anmerkung|
 | ------------------ | -------------------------------------------------------- |:---------------------------------------------------------------------------------------------------------------------------------------- |
-|robot| |  |
-|obstacle| |num: 2  |
-|obstacle_small|  |num: 4  |
-|flag| |num: 3  |
+|robot|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/pink_robot.png" height="60"/>|  |
+|obstacle|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/grey_brick_wall.png" width="60"/>|num: 2  |
+|obstacle_small| <img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/grey_brick_wall_small.png" width="60"/>|num: 4  |
+|flag|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/flag.png" width="60"/>|num: 3  |
 
 ```
          itemTypes: {
@@ -547,24 +544,24 @@ Die Bausteine `row` und `col` können in jedem Aufgabentyp verwendet werden.
 
 | itemType| Bild | Anmerkung|
 | ------------------ | -------------------------------------------------------- |:---------------------------------------------------------------------------------------------------------------------------------------- |
-|robot| |  |
-|contour| |num: 2  |
-|GG| |num: 3  |
-|GO| |num: 4  |
-|GB| |num: 5  |
-|OG| |num: 6  |
-|OO| |num: 7  |
-|OB| |num: 8  |
-|BG| |num: 9  |
-|BO| |num: 10  |
-|BB| |num: 11  |
+|robot|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/pink_robot.png" height="60"/>|  |
+|contour|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/contour.png" width="60"/>|num: 2  |
+|GG|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/GG.png" width="60"/>|num: 3  |
+|GO|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/GO.png" width="60"/>|num: 4  |
+|GB|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/GB.png" width="60"/>|num: 5  |
+|OG|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/OG.png" width="60"/>|num: 6  |
+|OO|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/OO.png" width="60"/>|num: 7  |
+|OB|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/OB.png" width="60"/>|num: 8  |
+|BG|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/BG.png" width="60"/>|num: 9  |
+|BO|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/BO.png" width="60"/>|num: 10  |
+|BB|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/BB.png" width="60"/>|num: 11  |
 |board_background| |num: 90  |
 |board| |num: 91  |
 |board_notwritable| |num: 92  |
-|obstacle| |num: 14  |
+|obstacle|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/brick_wall.png" width="60"/>|num: 14  |
 
 ```
-itemTypes: {
+         itemTypes: {
             robot: { img: imgPath+"pink_robot.png", side: 80, nbStates: 9, isRobot: true, offsetX: -11, zOrder: 2 },
             contour: { num: 2, img: imgPath+"contour.png", side: 60, zOrder: 0 },
             GG: { num: 3, img: imgPath+"GG.png", side: 60, isWithdrawable: true, isCross: true, zOrder: 1 },
@@ -613,14 +610,14 @@ itemTypes: {
 
 | itemType| Bild | Anmerkung|
 | ------------------ | -------------------------------------------------------- |:---------------------------------------------------------------------------------------------------------------------------------------- |
-|robot|  |  |
-|island|  |num: 2  |
-|fishes| |num: 3  |
-|fishes|  |num: 4  |
+|robot|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/buoy_robot.png" height="60"/>|  |
+|island|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/island.png" width="60"/>|num: 2  |
+|fishes|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/fishes.png" width="60"/>|num: 3  |
+|fishes_outside|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/fishes.png" width="60"/>|num: 4  |
 |count_fishes| |num: 5  |
 |count_needs| |num: 6  |
-|obstacle|  |num: 7  |
-|net|  |num: 8  |
+|obstacle|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/brick_wall.png" width="60"/>|num: 7  |
+|net|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/net.png" width="60"/>|num: 8  |
 
 ```
 itemTypes: {
@@ -632,7 +629,7 @@ itemTypes: {
             } },
             island: { num: 2, img: imgPath+"island.png", side: 75, isContainer: true, offsetX: -7, offsetY: 0, zOrder: 0, containerFilter: function(obj) { return obj.isWithdrawable === true; } },
             fishes: { num: 3, img: imgPath+"fishes.png", side: 60, isWithdrawable: true, offsetY: 2, zOrder: 1 },
-            fishes: { num: 4, img: imgPath+"fishes.png", side: 60, isWithdrawable: true, offsetY: 8, offsetX: 2, zOrder: 1, canBeOutside: true, customDisplay: function(obj) {
+            fishes_outside: { num: 4, img: imgPath+"fishes.png", side: 60, isWithdrawable: true, offsetY: 8, offsetX: 2, zOrder: 1, canBeOutside: true, customDisplay: function(obj) {
             	if(context.hasOn(obj.row, obj.col, function(item) { return item.num == 2; }))
             		obj.offsetX = 0;
             } },
@@ -677,15 +674,14 @@ itemTypes: {
 
 | itemType| Bild | Anmerkung|
 | ------------------ | -------------------------------------------------------- |:---------------------------------------------------------------------------------------------------------------------------------------- |
-|robot|  |  |
-|earth| | num: 2  |
-|flower| | num: 3|
-|fixed_flower| |num: 5 |
-|number| |num: 6  |
-|bush|  | num: 7 |
-|water|  |num: 8  |
-|tree|   |num: 9  |
-|bridge| |num: 10  |
+|robot|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/garden_robot.png" height="60"/>|  |
+|earth|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/earth.png" width="60"/>| num: 2  |
+|flower|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/flower.png" width="60"/>| num: 3|
+|fixed_flower|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/fixed_flower.png" width="60"/>|num: 5 |
+|bush|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/bush.png" width="60"/>| num: 7 |
+|water|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/water.png" width="60"/>|num: 8  |
+|tree|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/tree.png" width="60"/>|num: 9  |
+|bridge|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/water%2Bboard.png" width="60"/>|num: 10  |
 
 ```
          itemTypes: {
@@ -693,7 +689,6 @@ itemTypes: {
             earth: { num: 2, img: imgPath+"earth.png", side: 60, isContainer: true, zOrder: 0 },
             flower: { num: 3, img: imgPath+"flower.png", side: 60, isWithdrawable: true, isObstacle: true, zOrder: 1 },
             fixed_flower: { num: 5, img: imgPath+"fixed_flower.png", side: 60, isObstacle: true, zOrder: 1 },
-            number: { num: 6, side: 60, zOrder: 1 },
             bush: { num: 7, img: imgPath+"bush.png", side: 60, isObstacle: true, zOrder: 0 },
             water: { num: 8, img: imgPath+"water.png", side: 60, isObstacle: true, zOrder: 1 },
             tree: { num: 9, img: imgPath+"tree.png", side: 80, isObstacle: true, zOrder: 2, offsetX: -15, offsetY: 8 },
@@ -733,10 +728,10 @@ itemTypes: {
 
 | itemType| Bild | Anmerkung|
 | ------------------ | -------------------------------------------------------- |:---------------------------------------------------------------------------------------------------------------------------------------- |
-|robot| |  |
-|platform|  |num: 2  |
-|gears| |num: 4  |
-|wheel|  |num: 5  |
+|robot|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/castle_robot.png" height="60"/>|  |
+|platform|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/platform.png" width="60"/>|num: 2  |
+|gears|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/gears.png" width="60"/>|num: 4  |
+|wheel|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/wheel.png" width="60"/>|num: 5  |
 
 ```
          itemTypes: {
@@ -769,17 +764,15 @@ itemTypes: {
 
 | itemType| Bild | Anmerkung|
 | ------------------ | -------------------------------------------------------- |:---------------------------------------------------------------------------------------------------------------------------------------- |
-|robot|  |  |
-|gem|  |num: 3  |
-|obstacle| |num: 4  |
-|number| |num: 5  |
+|robot|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/yellow_robot.png" height="60"/>|  |
+|gem|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/gem.png" width="60"/>|num: 3  |
+|obstacle|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/brick_wall.png" width="60"/>|num: 4  |
 
 ```
          itemTypes: {
             robot: { img: imgPath+"yellow_robot.png", side: 80, nbStates: 9, isRobot: true, offsetX: -11, zOrder: 2 },
             gem: { num: 3, img: imgPath+"gem.png", side: 60, isWithdrawable: true, autoWithdraw: true, zOrder: 1 },
             obstacle: { num: 4, img: imgPath+"brick_wall.png", side: 60, isObstacle: true, zOrder: 0 },
-            number: { num: 5, side: 60, zOrder: 1 }
          },
 ```
 
@@ -813,15 +806,14 @@ itemTypes: {
 
 | itemType| Bild | Anmerkung|
 | ------------------ | -------------------------------------------------------- |:---------------------------------------------------------------------------------------------------------------------------------------- |
-|robot| |  |
-|obstacle| | num: 2  |
-|light| | num: 3|
-|launcher| |num: 5 |
-|mirrorN|  |num: 6  |
-|mirrorZ| | num: 7 |
-|mirrorH| |num: 8  |
-|mirrorI| |num: 9  |
-|number|||
+|robot|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/white_robot.png" height="60"/>|  |
+|obstacle|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/asteroide.png" width="60"/>| num: 2  |
+|light|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/off_spot.png" width="60"/><img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/on_spot.png" width="60"/>| num: 3|
+|launcher|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/launcher2.png" width="60"/>|num: 5 |
+|mirrorN|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/mirrorN.png" width="60"/>|num: 6  |
+|mirrorZ|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/mirrorZ.png" width="60"/>| num: 7 |
+|mirrorH|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/mirrorH.png" width="60"/>|num: 8  |
+|mirrorI|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/mirrorI.png" width="60"/>|num: 9  |
 |board_background||num: 90  |
 |board||num: 91  |
 |board_notwritable||num: 92  |
@@ -836,7 +828,6 @@ itemTypes: {
             mirrorZ: { num: 7, img: imgPath+"mirrorZ.png", isMirror: true, mirrorFunction: function(dir) { return (10 - dir) % 8; }, side: 60 },
             mirrorH: { num: 8, img: imgPath+"mirrorH.png", isMirror: true, mirrorFunction: function(dir) { return (12 - dir) % 8; }, side: 60 },
             mirrorI: { num: 9, img: imgPath+"mirrorI.png", isMirror: true, mirrorFunction: function(dir) { return (8 - dir) % 8; }, side: 60 },
-            number: { side: 60, zOrder: 1 },
             board_background: { num: 90, color: "#d3d3d3", side: 60, zOrder: 0 },
             board: { num: 91, side: 60, isWritable: true, zOrder: 1, isNumber: true, isBoard: true },
             board_notwritable: { num: 92, side: 60, zOrder: 1, isNumber: true },
@@ -870,15 +861,14 @@ itemTypes: {
 
 | itemType| Bild | Anmerkung                                                                                                                                |
 | ------------------ | -------------------------------------------------------- |:---------------------------------------------------------------------------------------------------------------------------------------- |
-|robot|  |  |
-|wall| |num: 2 |
-|hole| |num: 3 |
-|marble| |num: 4 |
-|number||num: 5 |
+|robot|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/red_robot.png" width="60"/>|  |
+|wall|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/wall.png" width="60"/>|num: 2 |
+|hole|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/hole.png" width="60"/>|num: 3 |
+|marble|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/marble.png" width="60"/>|num: 4 |
 |board_background| |num: 90 |
 |board| |num: 91 |
-|board_notwritable|) |num: 92 |
-|white| |num: 7 |
+|board_notwritable||num: 92 |
+|white|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/shadow.png" width="60"/>|num: 7 |
 
 ```
          itemTypes: {
@@ -886,7 +876,6 @@ itemTypes: {
             wall: { num: 2, img: imgPath+"wall.png", side: 60, isObstacle: true, zOrder: 0 },
             hole: { num: 3, img: imgPath+"hole.png", side: 60, isContainer: true, zOrder: 0 },
             marble: { num: 4, img: imgPath+"marble.png", side: 60, isWithdrawable: true, zOrder: 1 },
-            number: { num: 5, side: 60, zOrder: 1 },
             board_background: { num: 90, color: "#d3d3d3", side: 60, zOrder: 0 },
             board: { num: 91, side: 60, isWritable: true, zOrder: 1, isNumber: true, isBoard: true },
             board_notwritable: { num: 92, side: 60, zOrder: 1, isNumber: true },
@@ -922,12 +911,12 @@ itemTypes: {
 
 | itemType| Bild | Anmerkung|
 | ------------------ | -------------------------------------------------------- |:---------------------------------------------------------------------------------------------------------------------------------------- |
-|robot| |  |
-|stars| | num: 3  |
-|objet1| | num: 4|
-|objet2| |num: 5 |
-|objet3|  |num: 7  |
-|obstacle| | num: 6 |
+|robot|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/white_robot.png" height="60"/>|  |
+|stars|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/stars.png" width="60"/>| num: 3  |
+|objet1|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/objet1.png" width="60"/>| num: 4|
+|objet2|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/objet2.png" width="60"/>|num: 5 |
+|objet3|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/solar_panel.png" width="60"/>|num: 7  |
+|obstacle|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/asteroide.png" width="60"/>| num: 6 |
 
 ```
          itemTypes: {
@@ -976,14 +965,14 @@ itemTypes: {
 
 | itemType| Bild | Anmerkung|
 | ------------------ | -------------------------------------------------------- |:---------------------------------------------------------------------------------------------------------------------------------------- |
-|robot| |  |
-|box|  |num: 2  |
-|books|  |num: 3  |
-|books_outside|  |num: 4  |
-|count_books| |num: 5  |
+|robot|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/green_robot_book.png" height="60"/>|  |
+|box|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/cardboard_box.png" width="60"/>|num: 2  |
+|books|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/books.png" width="60"/>|num: 3  |
+|books_outside|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/books.png" width="60"/>|num: 4  |
+|count_books||num: 5  |
 |count_needs||num: 6|
-|platform| |num: 7|
-|square_platform| |num: 8|
+|platform|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/shelf.png" width="60"/>|num: 7|
+|square_platform|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/square_shelf.png" width="60"/>|num: 8|
 
 ```
          itemTypes: {
@@ -1047,15 +1036,14 @@ itemTypes: {
 
 | itemType| Bild | Anmerkung|
 | ------------------ | -------------------------------------------------------- |:---------------------------------------------------------------------------------------------------------------------------------------- |
-|robot|  |  |
+|robot|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/blue_robot.png" width="60"/>|  |
 |initialPaint| |num: 3  |
-|marker| |num: 2  |
-|marker_white|  |num: 4  |
-|number| | |
+|marker|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/paint_marker.png" width="60"/>|num: 2  |
+|marker_white|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/dot_white.png" width="60"/>|num: 4  |
 |board_background| |num: 90  |
 |board||num: 91  |
 |board_notwritable| |num: 92  |
-|wall| |num: 5|
+|wall|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/grey_brick_wall.png" width="60"/>|num: 5|
 
 ```
          itemTypes: {
@@ -1064,10 +1052,9 @@ itemTypes: {
             marker: { num: 2, img: imgPath+"paint_marker.png", side: 60, isContainer: true, containerFilter: function(item) {return item.type === "paint";}, zOrder: 0 },
             marker_white: { num: 4, img: imgPath+"dot_white.png", isContainer: true, isFake: true, side: 60, zOrder: 0 },
             paint: { img: imgPath+"paint.png", side: 60, isWithdrawable: true, isColor: true, zOrder: 1 },
-            number: { side: 60, zOrder: 2 },
             board_background: { num: 90, color: "#d3d3d3", side: 60, zOrder: 0 },
             board: { num: 91, side: 60, isWritable: true, zOrder: 1, isNumber: true, isBoard: true },
-            board_notwritable: { num: 92, side: 60, zOrder: 1, isNumber: true },
+            board_notwritable: { num: 92, side: 60, zOrder: 2, isNumber: true },
             wall: { num: 5, img: imgPath+"grey_brick_wall.png", side: 60, isObstacle: true, zOrder: 0 },
          },
 ```
@@ -1103,14 +1090,13 @@ itemTypes: {
 
 | itemType| Bild | Anmerkung|
 | ------------------ | -------------------------------------------------------- |:---------------------------------------------------------------------------------------------------------------------------------------- |
-|robot| |  |
+|robot|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/white_robot.png" height="60"/>|  |
 |board_background|| num: 90  |
 |board|| num: 91  |
 |board_notwritable|| num: 92  |
-|asteroide| | num: 4 |
-|rocket| |num: 5 |
-|objet1| | num: 7|
-|number| |  |
+|asteroide|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/asteroide.png" width="60"/>| num: 4 |
+|rocket|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/rocket.png" width="60"/>|num: 5 |
+|objet1|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/objet1.png" width="60"/>| num: 7|
 
 ```
          itemTypes: {
@@ -1120,8 +1106,7 @@ itemTypes: {
             board_notwritable: { num: 92, side: 60, zOrder: 1, isNumber: true },
             asteroide: { num: 4, img: imgPath+"asteroide.png", side: 60, isObstacle: true, zOrder: 1 },
             rocket: { num: 5, img: imgPath+"rocket.png", side: 65, offsetX: -1, offsetY: 4, isExit: true, zOrder: 1 },
-            objet1: { num: 7, img: imgPath+"solar_panel.png", side: 60, isWithdrawable: true, zOrder: 1 },
-            : { side: 60, zOrder: 1 }            
+            objet1: { num: 7, img: imgPath+"solar_panel.png", side: 60, isWithdrawable: true, zOrder: 1 },         
          },
 ```
 
@@ -1152,25 +1137,23 @@ itemTypes: {
 
 | itemType| Bild | Anmerkung|
 | ------------------ | -------------------------------------------------------- |:---------------------------------------------------------------------------------------------------------------------------------------- |
-|robot| |  |
+|robot|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/orange_robot.png" height="60"/>|  |
 |board_background|| num: 90  |
 |board|| num: 91  |
 |board_notwritable|| num: 92  |
-|wall| | num: 2 |
-|marker| |num: 3 |
-|box| | num: 4|
-|number| |num: 5 |
+|wall|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/grey_brick_wall.png" width="60"/>| num: 2 |
+|marker|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/marker.png" width="60"/>|num: 3 |
+|box|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/box.png" width="60"/>| num: 4|
 
 ```
          itemTypes: {
-           robot: { img: imgPath+"orange_robot.png", side: 80, nbStates: 9, isRobot: true, offsetX: -11, zOrder: 2 },
             board_background: { num: 90, color: "#d3d3d3", side: 60, zOrder: 0 },
             board: { num: 91, side: 60, isWritable: true, zOrder: 1, isNumber: true, isBoard: true },
             board_notwritable: { num: 92, side: 60, zOrder: 1, isNumber: true },
+            robot: { img: imgPath+"orange_robot.png", side: 80, nbStates: 9, isRobot: true, offsetX: -11, zOrder: 2 },
             wall: { num: 2, img: imgPath+"grey_brick_wall.png", side: 60, isObstacle: true, zOrder: 0 },
             marker: { num: 3, img: imgPath+"marker.png", side: 60, isContainer: true, zOrder: 0 },
-            box: { num: 4, img: imgPath+"box.png", side: 60, isObstacle: true, isPushable: true, isWithdrawable: true, zOrder: 1 },
-            number: { num: 5, side: 60, zOrder: 1 }            
+            box: { num: 4, img: imgPath+"box.png", side: 60, isObstacle: true, isPushable: true, isWithdrawable: true, zOrder: 1 },          
          },
 ```
 
@@ -1206,16 +1189,16 @@ itemTypes: {
 
 | itemType| Bild | Anmerkung|
 | ------------------ | -------------------------------------------------------- |:---------------------------------------------------------------------------------------------------------------------------------------- |
-|robot| |  |
-|beaver|  |num: 2  |
-|wood|  |num: 3  |
-|wood_outside|  |num: 5  |
-|tree| |num: 4  |
+|robot|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/veterinary_robot.png" height="60"/>|  |
+|beaver|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/beaver.png" width="60"/>|num: 2  |
+|wood|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/wood.png" width="60"/>|num: 3  |
+|wood_outside|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/wood.png" width="60"/>|num: 5  |
+|tree|<img src="https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/tree.png" width="60"/>|num: 4  |
 |count_wood||num: 6|
 |count_needs||num: 7|
 
 ```
-itemTypes: {
+         itemTypes: {
             robot: { img: imgPath+"veterinary_robot.png", side: 90, nbStates: 9, isRobot: true,  offsetX: -11, zOrder: 2 },
             beaver: { num: 2, img: imgPath+"beaver.png", side: 70, isContainer: true, zOrder: 0, containerFilter: function(obj) { return obj.isWithdrawable === true; } },
             wood: { num: 3, img: imgPath+"wood.png", side: 60, isWithdrawable: true,  offsetY: 10, zOrder: 1 },
