@@ -21,24 +21,67 @@ In dieser Datei wird die Funktionalität der Aufgabe definiert.
 
 # Roboteraufgaben
 Verschiedene Aufgabentypen werden über `contextTypes` definiert. Jeder Typ kommt mit einem eigenen Design und eigenen Übersetzungen. 
-So wird zum Beispiel je nach `context` einmal der Baustein `onObject` mit `auf Murmel` und einmal mit `auf Buch` übersetzt.
-Ebenso ist der Roboter je nach `context` ein anderer. Dabei lassen sich die Roboter in zwei Kategorien unterteilen:
+So wird zum Beispiel je nach Kontext einmal der Baustein `onObject` mit `auf Murmel` und einmal mit `auf Buch` übersetzt.
+Ebenso ist der Roboter je nach Kontext ein anderer. Dabei lassen sich die Roboter in zwei Kategorien unterteilen:
 
 ## Der Roboter 
 Es gibt zwei verschiedene Roboteransichten.
 *<span style="color:#5dbb63">Die Roboter heißen in der `task.js` immer `robot`</span>*
+Für alle Roboter stehen die Sensoren
+| Bausteinname       | Bild                                                     |
+| ------------------ |:-------------------------------------------------------- |
+|row|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/row.svg)|
+|col|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/col.svg)|
 
-### Seitliche Persepektive
+zur Verfügung. Die Nummerierung der Zeilen und Spalten kann in der `task.js` mit `showLabels: true,` aktiviert werden.
+
+### Seitliche Perspektive
 
 ![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/yellow_robot.png)
 
-Man schaut von vorne oder von der Seite auf den Roboter. Der Roboter kann geradeaus laufen und sich drehen. Es müssen also die Blöcke `forward`, `left`, `right` verwendet werden. Dazu gibt es auch `backward` und `turnAround`. Wenn dieser Roboter für eine Version auf ein Feld gestellt wird, kann mit `dir: 0` eine Blickrichtung definiert werden. Mit `0` schaut er zum Beispiel bei Start nach rechts.
+Man schaut von vorne oder von der Seite auf den Roboter. Der Roboter kann geradeaus laufen und sich drehen. Es müssen also die Bausteine 
+| Bausteinname       | Bild                                                     |
+| ------------------ |:-------------------------------------------------------- |
+|forward|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/gehevorw%C3%A4rts.svg)|
+|backwards|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/geher%C3%BCckw%C3%A4rts.svg)|
+|turnAround|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/turnAround.svg)|
+|left|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/drehenachlinks.svg)|
+|right|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/drehenachrechts.svg)|
+
+verwendet werden. Weiterhin haben alle diese Roboter Sensoren für Hindernisse. Wenn diese Bausteine in einem Kontext anders übersetzt sind, dann wird dies weiter unten ergänzt. Diese Sensoren ergeben natürlich nur Sinn in Kontexten, in denen es Hindernisse gibt.
+| Bausteinname       | Bild                                                     |
+| ------------------ |:-------------------------------------------------------- |
+|obstacleInFront|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/ObstacleInFront.svg)|
+|obstacleRight|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/ObstacleLeft.svg)|
+|obstacleLeft|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/ObstacleRight.svg)|
+
+Wenn dieser Roboter für eine Version auf ein Feld gestellt wird, kann mit `dir: 0` eine Blickrichtung definiert werden. Mit `0` schaut er zum Beispiel bei Start nach rechts.
 
 ### Vogelperspektive: 
 
 ![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Roboter-Grafiken/blue_robot.png)
 
-Man schaut von oben auf den Roboter. Dieser kann nach rechts, links, oben und unten laufen. Dafür werden die Blöcke `north`, `east`, `west` und `south` verwendet. Für diesen Roboter darf **keine** `dir` definiert werden, da er sonst beim Navigieren verschwinden würde.
+Man schaut von oben auf den Roboter. Dieser kann nach rechts, links, oben und unten laufen. Es müssen also die Bausteine
+| Bausteinname       | Bild                                                     |
+| ------------------ |:-------------------------------------------------------- |
+|east|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/geheRechts.svg) |
+|west|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/geheLinks.svg)|
+|north|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/geheOben.svg) |
+|south|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/geheUnten.svg)|
+
+verwendet werden. Weiterhin haben alle diese Roboter Sensoren für Hindernisse (nur sinnvoll in Kontexten, wo es Hindernisse gibt) und die Gitterkante. Wenn diese Bausteine in einem Kontext anders übersetzt sind, dann wird dies weiter unten ergänzt. 
+| Bausteinname       | Bild                                                     |
+| ------------------ |:-------------------------------------------------------- |
+|gridEdgeNorth|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/GridEdgeNorth.svg) |
+|gridEdgeSouth|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/GridEdgeSouth.svg) |
+|gridEdgeEast|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/GridEdgeEast.svg) |
+|gridEdgeWest|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/GridEdgeWest.svg) |
+|obstacleEast|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/ObstacleEast.svg) |
+|obstacleWest|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/ObstacleWest.svg) |
+|obstacleNorth|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/ObstaceNorth.svg) |
+|obstacleSouth|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/ObstacleSouth.svg) |
+
+Für diesen Roboter darf **keine** `dir` definiert werden, da er sonst beim Navigieren verschwinden würde. Die Beschriftung der Himmelsrichtungen kann in der `task.js` mit `showCardinals: true,` aktiviert werden.
 
 ## Objekte und Container
 
@@ -166,20 +209,16 @@ Die Bausteine `row` und `col` können in jedem Aufgabentyp verwendet werden.
 
 | Bausteinname       | Bild                                                     | Anmerkung                                                                                                                                |
 | ------------------ | -------------------------------------------------------- |:---------------------------------------------------------------------------------------------------------------------------------------- |
-|onRightArrow|  |  |
-|onLeftArrow|  |  |
-|onTopArrow|  |  |
-|onBottomArrow|  |  |
-|east|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/geheRechts.svg) |  |
-|west|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/geheLinks.svg)|  |
-|north|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/geheOben.svg) |  |
-|south|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/geheUnten.svg)|  |
+|onRightArrow|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/arrows_onRightArrow.svg)|  |
+|onLeftArrow|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/arrows_onLeftArrow.svg)|  |
+|onTopArrow|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/arrows_onTopArrow.svg) |  |
+|onBottomArrow|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/arrows_onBottomArrow.svg)|  |
 |dropObject|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/paint.svg)|  |
-|onContainer|  |  |
+|onContainer|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/onMarker.svg)|  |
 
 **Bausteine zum Kopieren**
 
-"onRightArrow", "onLeftArrow", "onTopArrow", "onBottomArrow", "east", "west",  "north", "south", "dropObject", "onContainer",
+"onRightArrow", "onLeftArrow", "onTopArrow", "onBottomArrow", "dropObject", "onContainer", "east", "west",  "north", "south", "gridEdgeNorth", "gridEdgeSouth", "gridEdgeEast", "gridEdgeWest", "obstacleEast", "obstacleWest", "obstacleNorth", "obstacleSouth"
 
 ### itemTypes
 
@@ -218,35 +257,27 @@ Die Bausteine `row` und `col` können in jedem Aufgabentyp verwendet werden.
 ## Cards
 * `contextType: "cards"`
 
-## Bausteine
+### Bausteine
 
 | Bausteinname       | Bild                                                     | Anmerkung                                                                                                                                |
 | ------------------ | -------------------------------------------------------- |:---------------------------------------------------------------------------------------------------------------------------------------- |
-|onRound|  ||
-|onSquare|  ||
-|onTriangle|  ||
-|onQuadrille|  ||
-|onStriped|  ||
-|onDotted|  ||
-|onObject|  ||
-|onContainer|   | |
-|nbInBag|| |
-|gridEdgeNorth| | |
-|gridEdgeSouth|) | |
-|gridEdgeEast| | |
-|gridEdgeWest| | |
-|east|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/geheRechts.svg) |  |
-|west|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/geheLinks.svg)|  |
-|north|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/geheOben.svg) |  |
-|south|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/geheUnten.svg)|  |
-|withdrawObject|  ||
-|dropObject|  ||
+|onRound| ![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/cards_onCircle.svg) ||
+|onSquare|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/cards_onSquare.svg)  ||
+|onTriangle| ![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/cards_onTriangle.svg) ||
+|onQuadrille|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/cards_onQuadrille.svg)  ||
+|onStriped|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/cards_onStriped.svg)  ||
+|onDotted|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/cards_onDotted.svg)  ||
+|onObject|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/cards_onObject.svg)  ||
+|onContainer| ![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/cards_onContainer.svg)  | |
+|nbInBag|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/nbInBag.svg)| |
+|withdrawObject|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/cards_withdrawObject.svg)  ||
+|dropObject|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/cards_dropObject.svg)  ||
 
 **Bausteine zum Kopieren**
 
-"onRound", "onSquare", "onTriangle", "onQuadrille", "onStriped", "onDotted","onObject", "onContainer", "nbInBag", "gridEdgeNorth", "gridEdgeSouth", "gridEdgeEast", "gridEdgeWest", "east", "west", "north", "south",  "withdrawObject", "dropObject"
+"onRound", "onSquare", "onTriangle", "onQuadrille", "onStriped", "onDotted","onObject", "onContainer", "nbInBag", "withdrawObject", "dropObject", "east", "west",  "north", "south", "gridEdgeNorth", "gridEdgeSouth", "gridEdgeEast", "gridEdgeWest"
 
-## itemTypes
+### itemTypes
 
 | itemType| Bild | Anmerkung                                                                                                                                |
 | ------------------ | -------------------------------------------------------- |:---------------------------------------------------------------------------------------------------------------------------------------- |
@@ -289,7 +320,7 @@ Die Bausteine `row` und `col` können in jedem Aufgabentyp verwendet werden.
 
 * Die Endbedinung ist:
     - `checkEndCondition: robotEndConditions.checkContainersFilled`
-* Es kann nur ein Objekt aufeinmal getragen werden:
+* Es kann nur ein Objekt auf einmal getragen werden:
     - `bagSize: 1`
 * Anmerkungen:
     - In die Container können jeweils nur passende Objekte abgelegt werden. Also ein `squareStriped`, darf nur in einen Viereck-Container `num: 2` oder einen Streifen-Container `num: 6` gelegt werden. Ein Objekt kann mehrere Eigenschaften haben.
@@ -299,31 +330,25 @@ Die Bausteine `row` und `col` können in jedem Aufgabentyp verwendet werden.
 ## Castle
 * `contextType: "castle"`
 
-## Bausteine
+### Bausteine
 
 | Bausteinname       | Bild                                                     | Anmerkung                                                                                                                                |
 | ------------------ | -------------------------------------------------------- |:---------------------------------------------------------------------------------------------------------------------------------------- |
-|forward|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/gehevorw%C3%A4rts.svg)||
-|backwards|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/geher%C3%BCckw%C3%A4rts.svg)||
-|turnAround|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/turnAround.svg)||
-|left|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/drehenachlinks.svg)||
-|right|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/drehenachrechts.svg)||
-|jump|![image](uploads/eee33a60130829a48b2435ac2a1a3f71/image.png)||
-|withdrawObject|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Holzstapeleinsammeln.svg)||
-|dropObject|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Holzstapelablegen.svg)||
-|obstacleInFront|  ||
-|dropPlatformInFront|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/bauePlattformVorne.svg)   ||
-|dropPlatformAbove|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/bauePlattformOben.svg)||
-|platformInFront|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/bauePlattformVorne.svg)||
-|platformAbove|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/bauePlattformOben.svg)||
-|onObject|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/aufHolz.svg)||
-|onContainer|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/beimKamin.svg)||
+|jump|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/jump.svg)||
+|withdrawObject|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/castle_withdrawObject.svg)||
+|dropObject|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/castle_dropObject.svg)||
+|dropPlatformInFront|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/buildPlatformAbove.svg)   ||
+|dropPlatformAbove|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/buildPlatformAbove.svg)||
+|platformInFront|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/platformBelow.svg)||
+|platformAbove|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/platformAbove.svg)||
+|onObject|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/castle_onObject.svg)||
+|onContainer|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/castle_onContainer.svg)||
 
 **Bausteine zum Kopieren**
 
-"forward", "backwards", "turnAround", "left", "right", "jump", "dropPlatformInFront", "dropPlatformAbove", "withdrawObject", "dropObject" , "obstacleInFront", "platformInFront", "platformAbove", "onObject", "onContainer"
+"jump", "dropPlatformInFront", "dropPlatformAbove", "withdrawObject", "dropObject" , "platformInFront", "platformAbove", "onObject", "onContainer", "forward", "backwards", "turnAround", "left", "right", "obstacleInFront", "obstacleLeft", "obstacleRight"
 
-## itemTypes
+### itemTypes
 
 | itemType| Bild | Anmerkung|
 | ------------------ | -------------------------------------------------------- |:---------------------------------------------------------------------------------------------------------------------------------------- |
@@ -354,27 +379,19 @@ Die Bausteine `row` und `col` können in jedem Aufgabentyp verwendet werden.
 ## Cones
 * `contextType: "cones"`
 
-## Bausteine
+### Bausteine
 
 | Bausteinname       | Bild                                                     | Anmerkung                                                                                                                                |
 | ------------------ | -------------------------------------------------------- |:---------------------------------------------------------------------------------------------------------------------------------------- |
-|forward|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/gehevorw%C3%A4rts.svg)||
-|backwards|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/geher%C3%BCckw%C3%A4rts.svg)||
-|turnAround|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/turnAround.svg)||
-|left|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/drehenachlinks.svg)||
-|right|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/drehenachrechts.svg)||
-|dropObject|  ||
-|onContainer|  ||
-|obstacleInFront|  ||
-|obstacleRight|  ||
-|obstacleLeft|  ||
-
+|dropObject|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/cones_dropObject.svg)||
+|onContainer|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/cones_onContainer.svg) ||
+|obstacleInFront|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/cones_ObstacleInFront.svg) ||
 
 **Bausteine zum Kopieren**
 
-"forward", "backwards", "turnAround", "left", "right",  "dropObject", "onContainer", "obstacleInFront", "obstacleRight", "obstacleLeft"
+"dropObject", "onContainer", "forward", "backwards", "turnAround", "left", "right", "obstacleInFront", "obstacleLeft", "obstacleRight"
 
-## itemTypes
+### itemTypes
 
 | itemType| Bild | Anmerkung|
 | ------------------ | -------------------------------------------------------- |:---------------------------------------------------------------------------------------------------------------------------------------- |
@@ -409,33 +426,20 @@ Die Bausteine `row` und `col` können in jedem Aufgabentyp verwendet werden.
 ## Course
 * `contextType: "course"`
 
-## Bausteine
+### Bausteine
 
 | Bausteinname       | Bild                                                     | Anmerkung                                                                                                                                |
 | ------------------ | -------------------------------------------------------- |:---------------------------------------------------------------------------------------------------------------------------------------- |
-|east|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/geheRechts.svg) |  |
-|west|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/geheLinks.svg)|  |
-|north|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/geheOben.svg) |  |
-|south|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/geheUnten.svg)|  |
 |onNumber|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Number_on.svg)||
-|writeNumber|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Number_write.svg))||
+|writeNumber|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Number_write.svg)||
 |readNumber|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Number_read.svg)||
-|onWritable|  ||
-|gridEdgeNorth|  ||
-|gridEdgeSouth|  ||
-|gridEdgeEast|  ||
-|gridEdgeWest|  ||
-|obstacleEast| ||
-|obstacleWest| ||
-|obstacleNorth| ||
-|obstacleSouth| ||
-
+|onWritable|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/onBoard.svg)||
 
 **Bausteine zum Kopieren**
 
-"east", "west", "north", "south", "writeNumber", "gridEdgeNorth", "gridEdgeSouth", "gridEdgeEast", "gridEdgeWest", "obstacleEast", "obstacleWest", "obstacleNorth", "obstacleSouth", "onNumber", "onWritable", "readNumber"
+"writeNumber", "onNumber", "onWritable", "readNumber", "east", "west",  "north", "south", "gridEdgeNorth", "gridEdgeSouth", "gridEdgeEast", "gridEdgeWest", "obstacleEast", "obstacleWest", "obstacleNorth", "obstacleSouth"
 
-## itemTypes
+### itemTypes
 
 | itemType| Bild | Anmerkung|
 | ------------------ | -------------------------------------------------------- |:---------------------------------------------------------------------------------------------------------------------------------------- |
@@ -486,25 +490,17 @@ Die Bausteine `row` und `col` können in jedem Aufgabentyp verwendet werden.
 ## Labyrinth
 * `contextType: "labyrinth"`
 
-## Bausteine
+### Bausteine
 
 | Bausteinname       | Bild                                                     | Anmerkung                                                                                                                                |
 | ------------------ | -------------------------------------------------------- |:---------------------------------------------------------------------------------------------------------------------------------------- |
-|forward|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/gehevorw%C3%A4rts.svg)||
-|backwards|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/geher%C3%BCckw%C3%A4rts.svg)||
-|turnAround|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/turnAround.svg)||
-|left|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/drehenachlinks.svg)||
-|right|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/drehenachrechts.svg)||
-|obstacleInFront|  ||
-|obstacleRight|  ||
-|obstacleLeft|  ||
-|onExit|  | Dieser Block gibt `true` zurück, sobald der Roboter auf dem Feld mit der roten Flagge steht.|
+|onExit|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/labyrinth_onExit.svg)  | Dieser Baustein gibt `true` zurück, sobald der Roboter auf dem Feld mit der roten Flagge steht.|
 
 **Bausteine zum Kopieren**
 
-"forward", "backwards", "turnAround", "right", "left", "obstacleInFront", "obstacleRight", "obstacleLeft",  "onExit"
+"onExit", "forward", "backwards", "turnAround", "left", "right", "obstacleInFront", "obstacleLeft", "obstacleRight"
 
-## itemTypes
+### itemTypes
 
 | itemType| Bild | Anmerkung|
 | ------------------ | -------------------------------------------------------- |:---------------------------------------------------------------------------------------------------------------------------------------- |
@@ -528,34 +524,26 @@ Die Bausteine `row` und `col` können in jedem Aufgabentyp verwendet werden.
 ## Dominoes
 * `contextType: "dominoes"`
 
-## Bausteine
+### Bausteine
 
 | Bausteinname       | Bild                                                     | Anmerkung                                                                                                                                |
 | ------------------ | -------------------------------------------------------- |:---------------------------------------------------------------------------------------------------------------------------------------- |
-|forward|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/gehevorw%C3%A4rts.svg)||
-|backwards|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/geher%C3%BCckw%C3%A4rts.svg)||
-|turnAround|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/turnAround.svg)||
-|left|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/drehenachlinks.svg)||
-|right|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/drehenachrechts.svg)||
-|dropObject|  ||
-|withdrawObject|  ||
+|dropObject|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/dominoes_dropObject.svg)||
+|withdrawObject|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/dominoes_withdrawObject.svg)||
 |onNumber|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Number_on.svg)||
-|writeNumber|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Number_write.svg))||
+|writeNumber|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Number_write.svg)||
 |readNumber|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Number_read.svg)||
-|onWritable|  ||
-|onStar|  ||
-|onCross|  ||
-|onSquare|  ||
-|obstacleInFront|  ||
-|obstacleRight|  ||
-|obstacleLeft|  ||
-|nbInBag|  ||
+|onWritable|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/onBoard.svg)||
+|onStar|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/dominoes_onStar.svg)||
+|onCross|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/dominoes_onCross.svg)||
+|onSquare|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/dominoes_onSquare.svg)||
+|nbInBag|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/nbInBag.svg)||
 
 **Bausteine zum Kopieren**
 
-"forward", "backwards", "turnAround", "left", "right", "withdrawObject", "dropObject", "writeNumber", "readNumber", "onStar", "onCross", "onSquare", "obstacleInFront", "obstacleRight", "obstacleLeft", "onNumber", "onWritable", "nbInBag"
+"withdrawObject", "dropObject", "writeNumber", "readNumber", "onStar", "onCross", "onSquare", "onNumber", "onWritable", "nbInBag" "forward", "backwards", "turnAround", "left", "right", "obstacleInFront", "obstacleLeft", "obstacleRight"
 
-## itemTypes
+### itemTypes
 
 | itemType| Bild | Anmerkung|
 | ------------------ | -------------------------------------------------------- |:---------------------------------------------------------------------------------------------------------------------------------------- |
@@ -602,38 +590,26 @@ itemTypes: {
 ## Fishing
 * `contextType: "fishing"`
 
-## Bausteine
+### Bausteine
 
 | Bausteinname       | Bild                                                     | Anmerkung                                                                                                                                |
 | ------------------ | -------------------------------------------------------- |:---------------------------------------------------------------------------------------------------------------------------------------- |
-|east|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/geheRechts.svg) |  |
-|west|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/geheLinks.svg)|  |
-|north|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/geheOben.svg) |  |
-|south|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/geheUnten.svg)|  |
-|withdrawObject| ||
-|withdrawNum| ||
-|withdrawNum_noShadow| ||
-|dropObject| ||
-|dropNum| ||
-|dropNum_noShadow| ||
-|gridEdgeNorth|  ||
-|gridEdgeSouth|  ||
-|gridEdgeEast|  ||
-|gridEdgeWest|  ||
-|obstacleEast| ||
-|obstacleWest| ||
-|obstacleNorth| ||
-|obstacleSouth| ||
-|onObject| ||
-|onContainer| ||
-|containerSize| ||
-|nbWithdrawables| ||
+|withdrawObject|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/fishing_withdrawObject.svg)||
+|withdrawNum|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/fishing_withdrawNum.svg)||
+|withdrawNum_noShadow|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/fishing_withdrawNum_noShadow.svg)||
+|dropObject|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/fishing_dropObject.svg)||
+|dropNum|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/fishing_dropNum.svg)||
+|dropNum_noShadow|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/fishing_dropNum_noShadow.svg)||
+|onObject|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/fishing_onObject.svg)||
+|onContainer|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/fishing_onContainer.svg)||
+|containerSize|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/fishing_containerSize.svg)||
+|nbWithdrawables|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/fishing_nbWithdrawables.svg)||
 
 **Bausteine zum Kopieren**
 
-"east", "west", "north", "south", "gridEdgeNorth", "withdrawObject", "withdrawNum", "withdrawNum_noShadow", "dropObject", "dropNum", "dropNum_noShadow", "gridEdgeSouth", "gridEdgeEast", "gridEdgeWest", "obstacleEast", "obstacleWest", "obstacleNorth", "obstacleSouth", "onObject", "onContainer", "containerSize", "nbWithdrawables"
+"withdrawObject", "withdrawNum", "withdrawNum_noShadow", "dropObject", "dropNum", "dropNum_noShadow", "onObject", "onContainer", "containerSize", "nbWithdrawables", "east", "west",  "north", "south", "gridEdgeNorth", "gridEdgeSouth", "gridEdgeEast", "gridEdgeWest", "obstacleEast", "obstacleWest", "obstacleNorth", "obstacleSouth"
 
-## itemTypes
+### itemTypes
 
 | itemType| Bild | Anmerkung|
 | ------------------ | -------------------------------------------------------- |:---------------------------------------------------------------------------------------------------------------------------------------- |
@@ -686,27 +662,18 @@ itemTypes: {
 ## Flowers
 * `contextType: "flowers"`
 
-## Bausteine
+### Bausteine
 
 | Bausteinname       | Bild                                                     | Anmerkung                                                                                                                                |
 | ------------------ | -------------------------------------------------------- |:---------------------------------------------------------------------------------------------------------------------------------------- |
-|forward|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/gehevorw%C3%A4rts.svg)||
-|backwards|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/geher%C3%BCckw%C3%A4rts.svg)||
-|turnAround|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/turnAround.svg)||
-|left|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/drehenachlinks.svg)||
-|right|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/drehenachrechts.svg)||
-|dropObject| ||
-|onContainer| ||
-|obstacleInFront|  ||
-|obstacleRight|  ||
-|obstacleLeft|  ||
-
+|dropObject|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/flowers_dropObject.svg) ||
+|onContainer|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/flowers_onContainer.svg) ||
+|obstacleInFront|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/flowers_obstacleInFront.svg)  ||
 
 **Bausteine zum Kopieren**
 
-"forward", "backwards", "turnAround", "left", "right",  "dropObject", "onContainer", "obstacleInFront", "obstacleRight", "obstacleLeft"
-
-## itemTypes
+"dropObject", "onContainer", "forward", "backwards", "turnAround", "left", "right", "obstacleInFront", "obstacleLeft", "obstacleRight"
+### itemTypes
 
 | itemType| Bild | Anmerkung|
 | ------------------ | -------------------------------------------------------- |:---------------------------------------------------------------------------------------------------------------------------------------- |
@@ -744,30 +711,25 @@ itemTypes: {
 ## Gears
 * `contextType: "gears"`
 
-## Bausteine
+### Bausteine
 
 | Bausteinname       | Bild                                                     | Anmerkung                                                                                                                                |
 | ------------------ | -------------------------------------------------------- |:---------------------------------------------------------------------------------------------------------------------------------------- |
-|forward|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/gehevorw%C3%A4rts.svg)||
-|backwards|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/geher%C3%BCckw%C3%A4rts.svg)||
-|turnAround|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/turnAround.svg)||
-|left|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/drehenachlinks.svg)||
-|right|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/drehenachrechts.svg)||
-|jump| ||
-|dropPlatformInFront|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/bauePlattformVorne.svg)   ||
-|dropPlatformAbove|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/bauePlattformOben.svg)||
-|platformInFront|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/bauePlattformVorne.svg)||
-|platformAbove|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/bauePlattformOben.svg)||
-|withdrawObject| ||
-|dropObject| ||
-|onObject| ||
-|onContainer| ||
+|jump|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/jump.svg)||
+|dropPlatformInFront|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/buildPlatformAbove.svg)   ||
+|dropPlatformAbove|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/buildPlatformAbove.svg)||
+|platformInFront|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/platformBelow.svg)||
+|platformAbove|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/platformAbove.svg)||
+|withdrawObject|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/gears_withdrawObject.svg)||
+|dropObject|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/gears_dropObject.svg)||
+|onObject|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/gears_onObject.svg)||
+|onContainer|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/gears_onContainer.svg)||
 
 **Bausteine zum Kopieren**
 
-"forward", "backwards", "turnAround", "left", "right", "jump", "dropPlatformInFront", "dropPlatformAbove", "withdrawObject", "dropObject" , "platformInFront", "platformAbove", "onObject", "onContainer"
+"jump", "dropPlatformInFront", "dropPlatformAbove", "withdrawObject", "dropObject" , "platformInFront", "platformAbove", "onObject", "onContainer", "forward", "backwards", "turnAround", "left", "right", "obstacleInFront", "obstacleLeft", "obstacleRight"
 
-## itemTypes
+### itemTypes
 
 | itemType| Bild | Anmerkung|
 | ------------------ | -------------------------------------------------------- |:---------------------------------------------------------------------------------------------------------------------------------------- |
@@ -797,24 +759,13 @@ itemTypes: {
 ## Gems
 * `contextType: "gems"`
 
-## Bausteine
-
-| Bausteinname       | Bild                                                     | Anmerkung                                                                                                                                |
-| ------------------ | -------------------------------------------------------- |:---------------------------------------------------------------------------------------------------------------------------------------- |
-|forward|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/gehevorw%C3%A4rts.svg)||
-|backwards|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/geher%C3%BCckw%C3%A4rts.svg)||
-|turnAround|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/turnAround.svg)||
-|left|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/drehenachlinks.svg)||
-|right|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/drehenachrechts.svg)||
-|obstacleInFront|  ||
-|obstacleRight|  ||
-|obstacleLeft|  ||
+### Bausteine
 
 **Bausteine zum Kopieren**
 
-"forward", "backwards", "turnAround", "left", "right", "obstacleInFront", "obstacleRight", "obstacleLeft"
+"forward", "backwards", "turnAround", "left", "right", "obstacleInFront", "obstacleLeft", "obstacleRight"
 
-## itemTypes
+### itemTypes
 
 | itemType| Bild | Anmerkung|
 | ------------------ | -------------------------------------------------------- |:---------------------------------------------------------------------------------------------------------------------------------------- |
@@ -840,34 +791,25 @@ itemTypes: {
 ## Laser
 * `contextType: "laser"`
 
-## Bausteine
+### Bausteine
 
 | Bausteinname       | Bild                                                     | Anmerkung                                                                                                                                |
 | ------------------ | -------------------------------------------------------- |:---------------------------------------------------------------------------------------------------------------------------------------- |
-|forward|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/gehevorw%C3%A4rts.svg)||
-|backwards|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/geher%C3%BCckw%C3%A4rts.svg)||
-|turnAround|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/turnAround.svg)||
-|left|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/drehenachlinks.svg)||
-|right|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/drehenachrechts.svg)||
-|shoot| ||
-|shoot_noShadow| ||
-|shootCondition| ||
-|shootCondition_noShadow| ||
+|shoot|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/laser_shoot.svg) ||
+|shoot_noShadow|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/laser_shoot_noShadow.svg) ||
+|shootCondition|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/laser_shootCondition.svg) ||
+|shootCondition_noShadow|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/laser_shootCondition_noShadow.svg) ||
 |onNumber|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Number_on.svg)||
-|writeNumber|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Number_write.svg))||
+|writeNumber|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Number_write.svg)||
 |readNumber|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Number_read.svg)||
-|onWritable|  ||
-|obstacleInFront|  ||
-|obstacleRight|  ||
-|obstacleLeft|  ||
-|onLauncher| ||
-
+|onWritable|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/onBoard.svg)  ||
+|onLauncher|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/laser_onLauncher.svg) ||
 
 **Bausteine zum Kopieren**
 
-"forward", "backwards", "turnAround", "left", "right", "shoot", "shoot_noShadow", "shootCondition", "shootCondition_noShadow", "writeNumber", "obstacleInFront", "obstacleRight", "obstacleLeft",  "onLauncher",  "onNumber", "onWritable", "readNumber"
+"shoot", "shoot_noShadow", "shootCondition", "shootCondition_noShadow", "writeNumber", "onLauncher",  "onNumber", "onWritable", "readNumber", "forward", "backwards", "turnAround", "left", "right", "obstacleInFront", "obstacleLeft", "obstacleRight"
 
-## itemTypes
+### itemTypes
 
 | itemType| Bild | Anmerkung|
 | ------------------ | -------------------------------------------------------- |:---------------------------------------------------------------------------------------------------------------------------------------- |
@@ -907,32 +849,24 @@ itemTypes: {
 ## Marbles
 * `contextType: "marbles"`
 
-## Bausteine
+### Bausteine
 
 | Bausteinname       | Bild                                                     | Anmerkung                                                                                                                                |
 | ------------------ | -------------------------------------------------------- |:---------------------------------------------------------------------------------------------------------------------------------------- |
-|east|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/geheRechts.svg) |  |
-|west|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/geheLinks.svg)|  |
-|north|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/geheOben.svg) |  |
-|south|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/geheUnten.svg)|  |
-|withdrawObject| ||
-|dropObject| ||
-|onObject| ||
-|onContainer|  | |
-|gridEdgeNorth|  ||
-|gridEdgeSouth|  ||
-|gridEdgeEast|  ||
-|gridEdgeWest|  ||
+|withdrawObject|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/marbles_withdrawObject.svg)||
+|dropObject|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/marbles_dropObject.svg)||
+|onObject|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/marbles_onObject.svg)||
+|onContainer|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/marbles_onContainer.svg)| |
 |onNumber|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Number_on.svg)||
-|writeNumber|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Number_write.svg))||
+|writeNumber|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Number_write.svg)||
 |readNumber|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Number_read.svg)||
-|onWritable|  ||
+|onWritable|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/onBoard.svg)||
 
 **Bausteine zum Kopieren**
 
-"east", "west", "north", "south", "withdrawObject", "dropObject", "writeNumber", "onObject", "onContainer", "gridEdgeNorth", "gridEdgeSouth", "gridEdgeEast", "gridEdgeWest", "onNumber", "onWritable", "readNumber"
+"withdrawObject", "dropObject", "writeNumber", "onObject", "onContainer", "onNumber", "onWritable", "readNumber", "east", "west",  "north", "south", "gridEdgeNorth", "gridEdgeSouth", "gridEdgeEast", "gridEdgeWest", "obstacleEast", "obstacleWest", "obstacleNorth", "obstacleSouth"
 
-## itemTypes
+### itemTypes
 
 | itemType| Bild | Anmerkung                                                                                                                                |
 | ------------------ | -------------------------------------------------------- |:---------------------------------------------------------------------------------------------------------------------------------------- |
@@ -971,27 +905,20 @@ itemTypes: {
 ## Objects in Space
 * `contextType: "objects_in_space"`
 
-## Bausteine
+### Bausteine
 
 | Bausteinname       | Bild                                                     | Anmerkung                                                                                                                                |
 | ------------------ | -------------------------------------------------------- |:---------------------------------------------------------------------------------------------------------------------------------------- |
-|forward|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/gehevorw%C3%A4rts.svg)||
-|backwards|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/geher%C3%BCckw%C3%A4rts.svg)||
-|turnAround|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/turnAround.svg)||
-|left|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/drehenachlinks.svg)||
-|right|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/drehenachrechts.svg)||
-|withdrawObject|! ||
-|obstacleInFront|  ||
-|obstacleRight|  ||
-|obstacleLeft|  ||
-|nbInBag| ||
+|withdrawObject|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/objectsinspace_withdrawObject.svg)||
+|obstacleInFront|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/objectsinspace_obstacleInFront.svg)||
+|nbInBag|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/nbInBag.svg)||
 
 
 **Bausteine zum Kopieren**
 
-"forward", "backwards", "turnAround", "left", "right", "withdrawObject", "obstacleInFront", "obstacleRight", "obstacleLeft", nbInBag"
+"withdrawObject", "obstacleInFront", "obstacleRight", "obstacleLeft", nbInBag", "forward", "backwards", "turnAround", "left", "right", "obstacleInFront", "obstacleLeft", "obstacleRight"
 
-## itemTypes
+### itemTypes
 
 | itemType| Bild | Anmerkung|
 | ------------------ | -------------------------------------------------------- |:---------------------------------------------------------------------------------------------------------------------------------------- |
@@ -1021,36 +948,31 @@ itemTypes: {
 ## Packages
 * `contextType: "packages"`
 
-## Bausteine
+### Bausteine
 
 | Bausteinname       | Bild                                                     | Anmerkung                                                                                                                                |
 | ------------------ | -------------------------------------------------------- |:---------------------------------------------------------------------------------------------------------------------------------------- |
-|forward|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/gehevorw%C3%A4rts.svg)||
-|backwards|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/geher%C3%BCckw%C3%A4rts.svg)||
-|turnAround|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/turnAround.svg)||
-|left|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/drehenachlinks.svg)||
-|right|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/drehenachrechts.svg)||
-|jump| ||
+|jump|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/jump.svg)||
 |dropPlatformInFront|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/bauePlattformVorne.svg)   ||
 |dropPlatformAbove|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/bauePlattformOben.svg)||
 |platformInFront|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/bauePlattformVorne.svg)||
 |platformAbove|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/bauePlattformOben.svg)||
-|withdrawObject| ||
-|withdrawNum| ||
-|withdrawNum_noShadow| ||
-|dropObject| ||
-|dropNum| ||
-|dropNum_noShadow| ||
-|onObject| ||
-|onContainer| ||
-|containerSize| ||
-|nbWithdrawables| ||
+|withdrawObject|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/packages_withdrawObject.svg) ||
+|withdrawNum|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/packages_withdrawNum.svg) ||
+|withdrawNum_noShadow|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/packages_withdrawNum_noShadow.svg) ||
+|dropObject|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/packages_dropObject.svg) ||
+|dropNum|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/packages_dropNum.svg) ||
+|dropNum_noShadow|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/packages_dropNum_noShadow.svg) ||
+|onObject|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/packages_onObject.svg) ||
+|onContainer|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/packages_onContainer.svg) ||
+|containerSize|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/packages_ContainerSize.svg)||
+|nbWithdrawables|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/packages_nbWithdrawables.svg) ||
 
 **Bausteine zum Kopieren**
 
-"forward", "backwards", "turnAround", "left", "right", "jump", "dropPlatformInFront", "dropPlatformAbove", "withdrawObject","withdrawNum", "withdrawNum_noShadow", "dropObject", "dropNum", "dropNum_noShadow", "withdrawObject", "platformInFront", "platformAbove", "onObject", "onContainer", "containerSize", "nbWithdrawables"
+"jump", "dropPlatformInFront", "dropPlatformAbove", "withdrawObject","withdrawNum", "withdrawNum_noShadow", "dropObject", "dropNum", "dropNum_noShadow", "withdrawObject", "platformInFront", "platformAbove", "onObject", "onContainer", "containerSize", "nbWithdrawables", "forward", "backwards", "turnAround", "left", "right", "obstacleInFront", "obstacleLeft", "obstacleRight"
 
-## itemTypes
+### itemTypes
 
 | itemType| Bild | Anmerkung|
 | ------------------ | -------------------------------------------------------- |:---------------------------------------------------------------------------------------------------------------------------------------- |
@@ -1102,38 +1024,26 @@ itemTypes: {
 ## Paint
 * `contextType: "paint"`
 
-## Bausteine
+### Bausteine
 
 | Bausteinname       | Bild                                                     | Anmerkung                                                                                                                                |
 | ------------------ | -------------------------------------------------------- |:---------------------------------------------------------------------------------------------------------------------------------------- |
-|east|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/geheRechts.svg) |  |
-|west|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/geheLinks.svg)|  |
-|north|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/geheOben.svg) |  |
-|south|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/geheUnten.svg)|  |
-|dropObject| ||
+|dropObject|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/paint.svg)||
 |onNumber|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Number_on.svg)||
-|writeNumber|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Number_write.svg))||
+|writeNumber|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Number_write.svg)||
 |readNumber|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Number_read.svg)||
-|onWritable|  ||
-|gridEdgeNorth|  ||
-|gridEdgeSouth|  ||
-|gridEdgeEast|  ||
-|gridEdgeWest|  ||
-|obstacleEast| ||
-|obstacleWest| ||
-|obstacleNorth| ||
-|obstacleSouth| ||
-|onPaint| ||
-|paintNorth| ||
-|paintSouth| ||
-|paintNorthEast| ||
-|paintNorthWest| ||
+|onWritable|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/onBoard.svg)||
+|onPaint|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/paint_onPaint.svg)||
+|paintNorth|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/paint_paintNorth.svg)||
+|paintSouth|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/paint_paintSouth.svg)||
+|paintNorthEast|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/paint_paintNorthEast.svg)||
+|paintNorthWest|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/paint_paintNorthWest.svg)||
 
 **Bausteine zum Kopieren**
 
-"east", "west", "north", "south", "dropObject", "writeNumber", "gridEdgeNorth", "gridEdgeSouth", "gridEdgeEast", "gridEdgeWest", "obstacleEast", "obstacleWest", "obstacleNorth", "obstacleSouth", "onNumber", "onWritable", "readNumber", "onPaint", "paintNorth", "paintSouth", "paintNorthEast", "paintNorthWest"
+"dropObject", "writeNumber", "onNumber", "onWritable", "readNumber", "onPaint", "paintNorth", "paintSouth", "paintNorthEast", "paintNorthWest", "east", "west",  "north", "south", "gridEdgeNorth", "gridEdgeSouth", "gridEdgeEast", "gridEdgeWest", "obstacleEast", "obstacleWest", "obstacleNorth", "obstacleSouth"
 
-## itemTypes
+### itemTypes
 
 | itemType| Bild | Anmerkung|
 | ------------------ | -------------------------------------------------------- |:---------------------------------------------------------------------------------------------------------------------------------------- |
@@ -1168,36 +1078,28 @@ itemTypes: {
     - `bagInit: {count: 200, type: "paint"}`
 
 
-### Rocket
+## Rocket
 * `contextType: "rocket"`
 
-## Bausteine
+### Bausteine
 
 | Bausteinname       | Bild                                                     | Anmerkung                                                                                                                                |
 | ------------------ | -------------------------------------------------------- |:---------------------------------------------------------------------------------------------------------------------------------------- |
-|forward|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/gehevorw%C3%A4rts.svg)||
-|backwards|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/geher%C3%BCckw%C3%A4rts.svg)||
-|turnAround|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/turnAround.svg)||
-|left|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/drehenachlinks.svg)||
-|right|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/drehenachrechts.svg)||
-|withdrawObject|![image](uploads/96a7c44f17cb2ee7713a11a1267a6399/image.png)||
+|withdrawObject|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/rocket_withdrawObject.svg)||
 |onNumber|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Number_on.svg)||
-|writeNumber|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Number_write.svg))||
+|writeNumber|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Number_write.svg)||
 |readNumber|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Number_read.svg)||
-|onWritable|  ||
-|obstacleInFront|  ||
-|obstacleRight|  ||
-|obstacleLeft|  ||
-|nbInBag| ||
-|onExit| |Dieser Block gibt `true` zurück, sobald der Roboter auf dem Feld mit der Rakete steht.|
+|onWritable|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/onBoard.svg) ||
+|nbInBag|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/nbInBag.svg)||
+|onExit|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/rocket_onExit.svg)|Dieser Block gibt `true` zurück, sobald der Roboter auf dem Feld mit der Rakete steht.|
 
 
 
 **Bausteine zum Kopieren**
 
-"forward", "backwards", "turnAround", "left", "right", "withdrawObject", "writeNumber", "obstacleInFront", "obstacleRight", "obstacleLeft", nbInBag", "onExit", "onNumber", "onWritable", "readNumber"
+"withdrawObject", "writeNumber", "nbInBag", "onExit", "onNumber", "onWritable", "readNumber", "forward", "backwards", "turnAround", "left", "right", "obstacleInFront", "obstacleLeft", "obstacleRight"
 
-## itemTypes
+### itemTypes
 
 | itemType| Bild | Anmerkung|
 | ------------------ | -------------------------------------------------------- |:---------------------------------------------------------------------------------------------------------------------------------------- |
@@ -1226,35 +1128,27 @@ itemTypes: {
 * Die Endbedinung ist:
     - `checkEndCondition: robotEndConditions.checkReachExit`
 
-### Sokoban
+## Sokoban
 * `contextType: "sokoban"`
 
-## Bausteine
+### Bausteine
 
 | Bausteinname       | Bild                                                     | Anmerkung                                                                                                                                |
 | ------------------ | -------------------------------------------------------- |:---------------------------------------------------------------------------------------------------------------------------------------- |
-|forward|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/gehevorw%C3%A4rts.svg)||
-|backwards|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/geher%C3%BCckw%C3%A4rts.svg)||
-|turnAround|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/turnAround.svg)||
-|left|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/drehenachlinks.svg)||
-|right|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/drehenachrechts.svg)||
-|pushObject| ||
+|pushObject|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/sokoban_push.svg)||
 |onNumber|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Number_on.svg)||
-|writeNumber|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Number_write.svg))||
+|writeNumber|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Number_write.svg)||
 |readNumber|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/Number_read.svg)||
-|onWritable|  ||
-|obstacleInFront|  ||
-|obstacleRight|  ||
-|obstacleLeft|  ||
-|pushableInFront| ||
-|onContainer| ||
+|onWritable|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/onBoard.svg)||
+|pushableInFront|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/sokoban_pushableInFront.svg)||
+|onContainer|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/sokoban_onContainer.svg)||
 
 
 **Bausteine zum Kopieren**
 
-"forward", "backwards", "turnAround", "left", "right", "pushObject", "writeNumber", "obstacleInFront", "obstacleRight", "obstacleLeft", "onNumber", "onWritable", "readNumber", "pushableInFront", "onContainer"
+"pushObject", "writeNumber", "onNumber", "onWritable", "readNumber", "pushableInFront", "onContainer", "forward", "backwards", "turnAround", "left", "right", "obstacleInFront", "obstacleLeft", "obstacleRight"
 
-## itemTypes
+### itemTypes
 
 | itemType| Bild | Anmerkung|
 | ------------------ | -------------------------------------------------------- |:---------------------------------------------------------------------------------------------------------------------------------------- |
@@ -1285,35 +1179,30 @@ itemTypes: {
 * Anmerkungen:
     - Für diese Aufgabe stehen `boards` zur Verfügung. Siehe hierfür Abschnitt [Boards](https://git.bwinf.de/bwinf-intern/jwinf-aufgaben/-/wikis/HowTo:-Erstelle-eine-(Roboter)-Aufgabe)
 
-### Veterinary
+## Veterinary
 * `contextType: "veterinary"`
 
-## Bausteine
+### Bausteine
 
 | Bausteinname       | Bild                                                     | Anmerkung                                                                                                                                |
 | ------------------ | -------------------------------------------------------- |:---------------------------------------------------------------------------------------------------------------------------------------- |
-|forward|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/gehevorw%C3%A4rts.svg)||
-|backwards|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/geher%C3%BCckw%C3%A4rts.svg)||
-|turnAround|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/turnAround.svg)||
-|left|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/drehenachlinks.svg)||
-|right|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/drehenachrechts.svg)||
-|withdrawObject| ||
-|withdrawNum| ||
-|withdrawNum_noShadow| ||
-|dropObject| ||
-|dropNum| ||
-|dropNum_noShadow| ||
-|onObject| ||
-|onContainer| ||
-|containerSize| ||
-|nbWithdrawables| ||
-|nbInBag| ||
+|withdrawObject|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/veterinary_withdrawObject.svg)||
+|withdrawNum|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/veterinary_withdrawNum.svg)||
+|withdrawNum_noShadow|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/veterinary_widthdrawNum_noShadow.svg)||
+|dropObject|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/veterinary_dropObject.svg)||
+|dropNum|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/veterinary_dropNum.svg)||
+|dropNum_noShadow|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/veterinary_dropNum_noShadow.svg)||
+|onObject|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/veterinary_onObject.svg)||
+|onContainer|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/veterinary_onContainer.svg)||
+|containerSize|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/veterinary_containerSize.svg)||
+|nbWithdrawables|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/veterinary_nbWithdrawables.svg)||
+|nbInBag|![](https://github.com/bwinf/jwinf-aufgaben-public/blob/main/Bilder/nbInBag.svg)||
 
 **Bausteine zum Kopieren**
 
-"forward", "backwards", "turnAround", "left", "right","withdrawObject","withdrawNum", "withdrawNum_noShadow", "dropObject", "dropNum", "dropNum_noShadow", "withdrawObject", "onObject", "onContainer", "containerSize", "nbWithdrawables", "nbInBag"
+"withdrawObject","withdrawNum", "withdrawNum_noShadow", "dropObject", "dropNum", "dropNum_noShadow", "withdrawObject", "onObject", "onContainer", "containerSize", "nbWithdrawables", "nbInBag", "forward", "backwards", "turnAround", "left", "right", "obstacleInFront", "obstacleLeft", "obstacleRight"
 
-## itemTypes
+### itemTypes
 
 | itemType| Bild | Anmerkung|
 | ------------------ | -------------------------------------------------------- |:---------------------------------------------------------------------------------------------------------------------------------------- |
